@@ -1,0 +1,46 @@
+# Cybersecurity Utility Configuration
+# This is the default configuration. Copy and modify as needed.
+
+encryption:
+  algorithm: "AES"              # AES, ChaCha20
+  key_size: 32                  # 32 bytes = 256-bit
+  iv_size: 16                   # 16 bytes for AES
+  mode: "GCM"                   # GCM mode for authenticated encryption
+  pbkdf2_iterations: 480000     # NIST recommended minimum (as of 2023)
+  argon2_time_cost: 2
+  argon2_memory_cost: 65536     # KiB
+  argon2_parallelism: 8
+
+password:
+  min_length: 16                # Minimum password length
+  require_uppercase: true       # Require uppercase letters
+  require_lowercase: true       # Require lowercase letters
+  require_digits: true          # Require digits
+  require_special: true         # Require special characters
+  max_failed_attempts: 5        # Max login attempts before lockout
+  lockout_duration_minutes: 15  # Account lockout duration
+  session_timeout_minutes: 30   # Session timeout
+
+network:
+  scan_timeout_seconds: 10      # Connection timeout
+  port_range_start: 1
+  port_range_end: 65535
+  max_concurrent_scans: 100     # Max parallel port scans
+  common_ports_only: true       # Only scan common ports
+  enable_os_detection: false    # OS fingerprinting (disabled by default)
+
+storage:
+  database_path: "./data/secure_storage.db"
+  backup_path: "./data/backups"
+  enable_encryption: true
+  enable_compression: false
+  retention_days: 90
+
+logging:
+  log_level: "INFO"             # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: "./logs/cybersec.log"
+  enable_file_logging: true
+  enable_console_logging: true
+  max_log_size_mb: 10           # Rotate when log reaches 10MB
+  backup_count: 5               # Keep 5 rotated log files
+  log_sensitive_data: false     # NEVER enable in production
